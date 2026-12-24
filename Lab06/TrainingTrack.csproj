@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <UnityHubRoot>$(ProgramW6432)\Unity\Hub\Editor</UnityHubRoot>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == '' and Exists('$(UnityHubRoot)\6000.3.28f1\Editor')">$(UnityHubRoot)\6000.3.28f1\Editor</UnityEditorDir>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == ''">$(UnityHubRoot)\6000.6.2f1\Editor</UnityEditorDir>
+    <UnityManaged>$(UnityEditorDir)\Data\Managed\UnityEngine</UnityManaged>
+    <InputAssembly Condition="'$(InputAssembly)' == '' and Exists('TrainingTrack\Library\ScriptAssemblies\Unity.InputSystem.dll')">TrainingTrack\Library\ScriptAssemblies\Unity.InputSystem.dll</InputAssembly>
+    <!-- До импорта проекта используем Input System из шаблона установленного редактора. -->
+    <InputAssembly Condition="'$(InputAssembly)' == ''">$(UnityEditorDir)\Data\Resources\PackageManager\ProjectTemplates\libcache\com.unity.template.2d-*\ScriptAssemblies\Unity.InputSystem.dll</InputAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="TrainingTrack\Assets\**\*.cs" />
+    <None Include="TrainingTrack\Assets\**\*.unity;TrainingTrack\Assets\**\*.prefab;TrainingTrack\Assets\**\*.mat;TrainingTrack\Packages\manifest.json;TrainingTrack\ProjectSettings\ProjectVersion.txt" />
+    <Reference Include="$(UnityManaged)\UnityEngine*.dll;$(UnityManaged)\UnityEditor*.dll;$(InputAssembly)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckEditor" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(UnityManaged)\UnityEngine.CoreModule.dll')" Text="Укажите путь к папке Editor установленной Unity через -p:UnityEditorDir=..." />
+  </Target>
+</Project>

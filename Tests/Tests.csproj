@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="../Lab01/Directory.Build.props"/>
+  <PropertyGroup>
+    <TargetFramework>$(Net)-windows</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <UseWindowsForms>true</UseWindowsForms>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Lab01/RaceLog/RaceLog.csproj" Aliases="one"/>
+    <ProjectReference Include="../Lab02/RaceLog2/RaceLog2.csproj" Aliases="two"/>
+    <ProjectReference Include="../Lab03/PilotNotes.Core/PilotNotes.Core.csproj"/>
+    <ProjectReference Include="../Lab04/RaceLoader/RaceLoader.csproj" Aliases="four"/>
+    <Compile Include="../Lab07/TrainingTrack7/Assets/Scripts/RunState.cs"/>
+    <Compile Include="../Lab07/TrainingTrack7/Assets/Scripts/ProgressRules.cs"/>
+  </ItemGroup>
+</Project>

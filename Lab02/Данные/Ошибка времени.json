@@ -1,0 +1,16 @@
+[
+  {
+    "Id": 1,
+    "Driver": "Анна",
+    "Car": "Street",
+    "Track": "Учебный овал",
+    "LapSeconds": 94
+  },
+  {
+    "Id": 2,
+    "Driver": "Борис",
+    "Car": "Sport",
+    "Track": "Городское кольцо",
+    "LapSeconds": 601
+  }
+]

@@ -1,0 +1,26 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:PilotNotes.Core;assembly=PilotNotes.Core" x:Class="NotesMaui.MainPage" x:DataType="vm:NotesViewModel">
+    <Grid Padding="16" RowSpacing="8" RowDefinitions="Auto,Auto,Auto,*,Auto,Auto,Auto,Auto">
+        <Label Text="Заметки пилота" FontSize="24" FontAttributes="Bold"/>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="6">
+            <Entry Placeholder="Новая заметка" Text="{Binding Draft, Mode=TwoWay}"/>
+            <Button Grid.Column="1" Text="Добавить" Command="{Binding AddCommand}"/>
+        </Grid>
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto,Auto" ColumnSpacing="6">
+            <Entry Placeholder="Поиск" Text="{Binding Query, Mode=TwoWay}"/>
+            <Button Grid.Column="1" Text="Найти" Command="{Binding SearchCommand}"/>
+            <Button Grid.Column="2" Text="Сброс" Command="{Binding ResetSearchCommand}"/>
+        </Grid>
+        <CollectionView Grid.Row="3" ItemsSource="{Binding VisibleNotes}" SelectionMode="Single" SelectedItem="{Binding SelectedNote, Mode=TwoWay}">
+            <CollectionView.ItemTemplate><DataTemplate x:DataType="vm:Note"><Grid Padding="10"><Label Text="{Binding Text}" FontSize="16"/></Grid></DataTemplate></CollectionView.ItemTemplate>
+        </CollectionView>
+        <Label Grid.Row="4" Text="{Binding CountText}"/>
+        <Grid Grid.Row="5" ColumnDefinitions="*,*,*" ColumnSpacing="5">
+            <Button Text="Удалить" FontSize="13" Padding="2" Command="{Binding DeleteCommand}"/>
+            <Button Grid.Column="1" Text="Сохранить" FontSize="13" Padding="2" Command="{Binding SaveCommand}"/>
+            <Button Grid.Column="2" Text="Загрузить" FontSize="13" Padding="2" Command="{Binding LoadCommand}"/>
+        </Grid>
+        <Label Grid.Row="6" Text="{Binding SaveState}" FontAttributes="Bold"/>
+        <Label Grid.Row="7" Text="{Binding Status}"/>
+    </Grid>
+</ContentPage>

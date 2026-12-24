@@ -1,0 +1,28 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework Condition="'$(AndroidLab)' == 'true'">$(Net)-android</TargetFramework>
+    <TargetFramework Condition="'$(AndroidLab)' != 'true'">$(Net)-windows10.0.19041.0</TargetFramework>
+    <UseMaui>true</UseMaui>
+    <SingleProject>true</SingleProject>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>NotesMaui</RootNamespace>
+    <ApplicationTitle>Заметки пилота</ApplicationTitle>
+    <ApplicationId>ru.kubsu.notes</ApplicationId>
+    <ApplicationDisplayVersion>1.0</ApplicationDisplayVersion>
+    <ApplicationVersion>1</ApplicationVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AndroidLab)' == 'true'">
+    <SupportedOSPlatformVersion>23.0</SupportedOSPlatformVersion>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(AndroidLab)' != 'true'">
+    <WindowsPackageType>None</WindowsPackageType>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <TargetPlatformMinVersion>10.0.17763.0</TargetPlatformMinVersion>
+    <MauiVersion>$(MauiVer)</MauiVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Maui.Controls" Version="$(MauiVer)" />
+    <ProjectReference Include="../PilotNotes.Core/PilotNotes.Core.csproj" />
+  </ItemGroup>
+</Project>

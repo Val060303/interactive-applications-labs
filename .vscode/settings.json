@@ -1,0 +1,9 @@
+{
+  "dotnet.defaultSolution": "Labs.sln",
+  "files.exclude": {
+    "**/obj": true,
+    "**/bin": true,
+    "tmp": true,
+    "**/Library": true
+  }
+}

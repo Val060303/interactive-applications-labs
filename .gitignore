@@ -1,0 +1,11 @@
+**/bin/
+**/obj/
+.vs/
+tmp/
+*.user
+*.zip
+*.apk
+**/Library/
+**/Temp/
+**/Logs/
+**/UserSettings/

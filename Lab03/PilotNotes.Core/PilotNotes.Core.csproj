@@ -1,0 +1,6 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>$(Net)</TargetFramework>
+  </PropertyGroup>
+  <ItemGroup />
+</Project>
