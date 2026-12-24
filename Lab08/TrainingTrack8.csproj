@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>9</LangVersion>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <UnityHubRoot>$(ProgramW6432)\Unity\Hub\Editor</UnityHubRoot>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == '' and Exists('$(UnityHubRoot)\6000.3.28f1\Editor')">$(UnityHubRoot)\6000.3.28f1\Editor</UnityEditorDir>
+    <UnityEditorDir Condition="'$(UnityEditorDir)' == ''">$(UnityHubRoot)\6000.6.2f1\Editor</UnityEditorDir>
+    <UnityManaged>$(UnityEditorDir)\Data\Managed\UnityEngine</UnityManaged>
+    <InputAssembly Condition="'$(InputAssembly)' == '' and Exists('TrainingTrack8\Library\ScriptAssemblies\Unity.InputSystem.dll')">TrainingTrack8\Library\ScriptAssemblies\Unity.InputSystem.dll</InputAssembly>
+    <!-- До импорта проекта используем Input System из шаблона установленного редактора. -->
+    <InputAssembly Condition="'$(InputAssembly)' == ''">$(UnityEditorDir)\Data\Resources\PackageManager\ProjectTemplates\libcache\com.unity.template.2d-*\ScriptAssemblies\Unity.InputSystem.dll</InputAssembly>
+    <UiAssembly Condition="'$(UiAssembly)' == '' and Exists('TrainingTrack8\Library\ScriptAssemblies\UnityEngine.UI.dll')">TrainingTrack8\Library\ScriptAssemblies\UnityEngine.UI.dll</UiAssembly>
+    <UiAssembly Condition="'$(UiAssembly)' == ''">$(UnityEditorDir)\Data\Resources\PackageManager\ProjectTemplates\libcache\com.unity.template.2d-*\ScriptAssemblies\UnityEngine.UI.dll</UiAssembly>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="TrainingTrack8\Assets\**\*.cs" />
+    <None Include="TrainingTrack8/Данные/*.json;TrainingTrack8/Assets/Resources/*.asset;TrainingTrack8/Assets/Resources/*.wav;TrainingTrack8\Assets\**\*.unity;TrainingTrack8\Assets\**\*.prefab;TrainingTrack8\Assets\**\*.mat;TrainingTrack8\Packages\manifest.json;TrainingTrack8\ProjectSettings\ProjectVersion.txt" />
+    <Reference Include="$(UnityManaged)\UnityEngine*.dll;$(UnityManaged)\UnityEditor*.dll;$(InputAssembly);$(UiAssembly)">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="CheckEditor" BeforeTargets="ResolveReferences">
+    <Error Condition="!Exists('$(UnityManaged)\UnityEngine.CoreModule.dll')" Text="Укажите путь к папке Editor установленной Unity через -p:UnityEditorDir=..." />
+  </Target>
+</Project>

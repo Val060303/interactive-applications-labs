@@ -257,6 +257,20 @@
         "cwd": "${workspaceFolder}"
       },
       "problemMatcher": []
+    },
+    {
+      "label": "ЛР8 · Unity",
+      "type": "process",
+      "command": "powershell.exe",
+      "args": [
+        "-NoProfile",
+        "-Command",
+        "$editor = Join-Path $env:ProgramFiles 'Unity/Hub/Editor/6000.3.28f1/Editor/Unity.exe'; if (!(Test-Path $editor)) { throw 'Unity 6000.3.28f1 required. Open Lab08/TrainingTrack8 in Unity Hub.' }; & $editor -projectPath (Resolve-Path 'Lab08/TrainingTrack8').Path"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
     }
   ]
 }
